@@ -1,0 +1,519 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+/*---------*/
+.logo {
+  font-family: "Playfair Display", serif;
+  font-size: 28px;
+  font-weight: 800;
+  color: #000;
+  letter-spacing: -0.5px;
+}
+/*---------*/
+body {
+  background-color: #ffffff;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* Header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
+  background: #fff;
+  border-bottom: 1px solid #eee;
+}
+
+/* Navbar */
+nav .menu {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+nav a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+}
+
+nav a:hover {
+  color: #4CAF50;
+}
+
+/* Categories - Yeni Dizayn */
+.categories {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 60px;
+}
+
+.categories-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 50px;
+}
+
+.categories-header h2 {
+  font-size: 42px;
+  font-weight: 600;
+  color: #000;
+  text-align: left;
+}
+
+.view-all {
+  color: #6c757d;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.view-all:hover {
+  color: #000;
+}
+
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 30px;
+}
+
+.category-item {
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.category-item:hover {
+  transform: translateY(-5px);
+}
+
+.category-icon {
+  width: 140px;
+  height: 140px;
+  background: #f8f9fa;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.category-item:hover .category-icon {
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  background: #fff;
+}
+
+.category-name {
+  font-size: 18px;
+  font-weight: 500;
+  color: #000;
+}
+
+/* Hər kateqoriya üçün xüsusi rənglər */
+.category-item:nth-child(1) .category-icon { 
+  background: #f8f9fa; 
+}
+
+.category-item:nth-child(2) .category-icon { 
+  background: #e8f5e9; 
+}
+
+.category-item:nth-child(3) .category-icon { 
+  background: #ffebee; 
+}
+
+.category-item:nth-child(4) .category-icon { 
+  background: #fff8e1; 
+}
+
+.category-item:nth-child(5) .category-icon { 
+  background: #ffeaa7; 
+}
+
+.category-item:nth-child(6) .category-icon { 
+  background: #ffeaea; 
+}
+
+.emoji-icon {
+  font-size: 70px;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+}
+
+
+/* Recipes Section */
+.recipes {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 60px;
+  text-align: center;
+}
+
+.recipes h2 {
+  font-size: 42px;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: #000;
+}
+
+.recipes-subtitle {
+  color: #666;
+  font-size: 16px;
+  max-width: 600px;
+  margin: 0 auto 50px;
+  line-height: 1.6;
+}
+
+.recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  margin-top: 30px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+  text-align: left;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+}
+
+.card-image {
+  position: relative;
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+}
+
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.card:hover .card-image img {
+  transform: scale(1.05);
+}
+
+.like-icon {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+  background: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  filter: grayscale(100%);
+}
+
+.like-icon:hover {
+  filter: grayscale(0%);
+  transform: scale(1.1);
+}
+
+.like-icon.active {
+  filter: grayscale(0%);
+}
+
+.card-content {
+  padding: 25px;
+}
+
+.card-content h3 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #000;
+  margin-bottom: 15px;
+  line-height: 1.4;
+  min-height: 56px;
+}
+
+.card-meta {
+  display: flex;
+  gap: 20px;
+  color: #666;
+  font-size: 14px;
+}
+
+.card-meta i {
+  margin-right: 5px;
+  color: #000;
+}
+
+/* Banner Card */
+.banner-card {
+  background: linear-gradient(135deg, #2d5f3f 0%, #4a7c59 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.banner-card:hover {
+  transform: translateY(-8px);
+}
+
+.banner-content {
+  text-align: center;
+  color: #fff;
+  z-index: 2;
+}
+
+.banner-content p {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  font-style: italic;
+  line-height: 1.3;
+}
+
+.banner-content img {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  margin-bottom: 20px;
+  filter: drop-shadow(0 5px 15px rgba(0,0,0,0.2));
+}
+
+.banner-link {
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  opacity: 0.9;
+  transition: opacity 0.3s;
+}
+
+.banner-link:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+  .recipe-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .recipe-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ===== Subscribe section (Deliciousness to your inbox) ===== */
+.subscribe {
+  background: linear-gradient(180deg, #f0fbff 0%, #e9f9f9 100%); /* very light blue/green */
+  padding: 60px 20px;
+  margin: 60px 0;
+  position: relative;
+  overflow: visible;
+  border-radius: 20px;
+}
+
+/* inner wrapper to center content and limit width */
+.subscribe-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  padding: 20px 30px;
+}
+
+/* text column */
+.subscribe-text {
+  text-align: center;
+  max-width: 780px;
+  z-index: 2;
+}
+
+.subscribe-text h2 {
+  font-size: 32px;
+  margin-bottom: 12px;
+  color: #111;
+  font-weight: 700;
+}
+
+.subscribe-text p {
+  color: #6b7280; /* grayish */
+  margin-bottom: 24px;
+  line-height: 1.5;
+  font-size: 15px;
+}
+
+/* form row */
+.subscribe-form {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255,255,255,0.9);
+  padding: 8px;
+  border-radius: 999px;
+  box-shadow: 0 6px 20px rgba(20,60,80,0.06);
+}
+
+/* input */
+.subscribe-form input[type="email"]{
+  border: none;
+  outline: none;
+  padding: 14px 18px;
+  min-width: 300px;
+  font-size: 15px;
+  border-radius: 999px;
+  background: transparent;
+}
+
+/* button */
+.subscribe-form button {
+  border: none;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: #0f1724; /* dark button, looks like image */
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+
+.subscribe-form button:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(15,23,36,0.18);
+}
+
+/* decorative images wrapper */
+.subscribe-decor {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.subscribe-decor img {
+  display: block;
+  width: 220px;
+  height: auto;
+  opacity: 0.95;
+}
+
+/* left & right positions */
+.subscribe-decor.left-decor {
+  left: -40px;
+}
+
+.subscribe-decor.right-decor {
+  right: -40px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  .subscribe-inner {
+    flex-direction: column;
+    padding: 30px 20px;
+  }
+
+  .subscribe-form input[type="email"]{
+    min-width: 220px;
+  }
+
+  .subscribe-decor img {
+    width: 150px;
+  }
+
+  .subscribe-decor.left-decor { left: -20px; top: auto; bottom: -10px; transform: none; }
+  .subscribe-decor.right-decor { right: -20px; top: auto; bottom: -10px; transform: none; }
+}
+
+@media (max-width: 480px) {
+  .subscribe-text h2 { font-size: 22px; }
+  .subscribe-form input[type="email"]{ min-width: 160px; font-size: 14px; padding: 10px 12px; }
+  .subscribe-form button{ padding: 10px 14px; font-size: 14px; }
+}
+
+
+/* Footer */
+footer {
+  background-color: #fff;
+  padding: 40px 0;
+  text-align: center;
+  border-top: 1px solid #eee;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1100px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  margin: 0 10px;
+  color: #333;
+  text-decoration: none;
+  font-size: 15px;
+}
+
+.footer-links a:hover {
+  color: #f97316;
+}
+
+.footer-logo {
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.copyright {
+  margin-top: 20px;
+  color: #888;
+  font-size: 14px;
+}
+
+/* Navbar social icons */
+.social-icons {
+  display: flex;
+  gap: 15px;
+}
+
+.social-icons a {
+  color: #000;
+  font-size: 18px;
+  transition: color 0.3s ease;
+}
+
+.social-icons a:hover {
+  color: #f97316;
+}
